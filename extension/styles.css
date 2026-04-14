@@ -1,0 +1,222 @@
+:root {
+  --cream: #f5f0e6;
+  --cream-deep: #ebe1d1;
+  --ink: #111111;
+  --ink-soft: rgba(17, 17, 17, 0.66);
+  --line: rgba(17, 17, 17, 0.18);
+  --line-strong: rgba(17, 17, 17, 0.34);
+  --tile-empty: #e7dcc9;
+  --tile-low: #d4c1a1;
+  --tile-mid: #9b7d4e;
+  --tile-high: #5e4a2a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.shell {
+  width: min(1120px, calc(100vw - 48px));
+  margin: 0 auto;
+  padding: 40px 0 56px;
+}
+
+.masthead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.masthead h1,
+.panel h2,
+.response-thread {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.masthead h1 {
+  max-width: 720px;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 0.96;
+}
+
+.eyebrow,
+.panel-meta,
+.response-meta,
+.refresh-button {
+  font-family: "SF Mono", "Menlo", "Monaco", monospace;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.refresh-button {
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.refresh-button:hover {
+  background: rgba(17, 17, 17, 0.04);
+}
+
+.panel {
+  border-top: 1px solid var(--line-strong);
+  padding-top: 18px;
+  margin-top: 18px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.panel h2 {
+  font-size: 1.35rem;
+}
+
+.panel-meta {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+}
+
+.responses-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.response-card {
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.response-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ink-soft);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  text-transform: lowercase;
+}
+
+.response-thread {
+  font-size: 1rem;
+  line-height: 1.1;
+}
+
+.response-text {
+  margin: 0;
+  color: rgba(17, 17, 17, 0.84);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.github-grid-wrap {
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.github-grid {
+  width: max-content;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 11px;
+  grid-template-rows: repeat(7, 11px);
+  gap: 3px;
+}
+
+.github-cell {
+  width: 11px;
+  height: 11px;
+  background: var(--tile-empty);
+}
+
+.github-cell[data-level="1"] {
+  background: var(--tile-low);
+}
+
+.github-cell[data-level="2"] {
+  background: var(--tile-mid);
+}
+
+.github-cell[data-level="3"] {
+  background: var(--tile-high);
+}
+
+.status-card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+@media (max-width: 1100px) {
+  .responses-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .shell {
+    width: min(100vw - 28px, 1120px);
+    padding-top: 24px;
+  }
+
+  .masthead,
+  .panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .responses-list {
+    grid-template-columns: 1fr;
+  }
+
+  .response-card {
+    min-height: unset;
+  }
+}

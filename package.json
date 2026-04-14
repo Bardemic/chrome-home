@@ -1,0 +1,9 @@
+{
+  "name": "chrome-home",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node --watch server/index.mjs",
+    "serve:once": "node server/index.mjs"
+  }
+}

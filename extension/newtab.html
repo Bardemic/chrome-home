@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chrome Home</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Chrome Home</p>
+          <h1>Recent t3code responses and GitHub activity.</h1>
+        </div>
+        <button class="refresh-button" id="refresh-button" type="button">Refresh</button>
+      </header>
+
+      <section class="panel" aria-labelledby="responses-heading">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">t3code</p>
+            <h2 id="responses-heading">Recent Responses</h2>
+          </div>
+          <p class="panel-meta" id="responses-meta">Loading…</p>
+        </div>
+        <div class="responses-list" id="responses-list"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="github-heading">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">GitHub</p>
+            <h2 id="github-heading">Contribution Grid</h2>
+          </div>
+          <p class="panel-meta" id="github-meta">Loading…</p>
+        </div>
+        <div class="github-grid-wrap">
+          <div class="github-grid" id="github-grid" aria-label="GitHub contribution grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <template id="response-template">
+      <article class="response-card">
+        <div class="response-meta">
+          <span class="response-project"></span>
+          <span class="response-time"></span>
+        </div>
+        <h3 class="response-thread"></h3>
+        <p class="response-text"></p>
+      </article>
+    </template>
+
+    <script type="module" src="./newtab.js"></script>
+  </body>
+</html>

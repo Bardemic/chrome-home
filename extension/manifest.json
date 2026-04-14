@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome Home",
+  "version": "0.1.0",
+  "description": "Minimal personal new tab dashboard.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "host_permissions": [
+    "http://127.0.0.1:47831/*",
+    "https://github.com/*"
+  ]
+}
